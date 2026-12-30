@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+</head>
+<body>
+    <script>
+        function getComputerChoice() {
+            const randomNumber = Math.floor(Math.random() * 3);
+
+            if (randomNumber === 0) {
+                return "rock";
+            } else if (randomNumber === 1) {
+                return "paper";
+            } else {
+                return "scissors";
+            }
+        }
+
+        function getHumanChoice() {
+            return prompt("Choose rock, paper, or scissors:");
+        }
+
+        function playGame() {
+            let humanScore = 0;
+            let computerScore = 0;
+
+            function playRound(humanChoice, computerChoice) {
+                const human = humanChoice.toLowerCase();
+                const computer = computerChoice.toLowerCase();
+
+                if (human === computer) {
+                    console.log(`It's a tie! Both chose ${human}.`);
+                } else if (
+                    (human === "rock" && computer === "scissors") ||
+                    (human === "paper" && computer === "rock") ||
+                    (human === "scissors" && computer === "paper")
+                ) {
+                    humanScore++;
+                    console.log(`You win! ${human} beats ${computer}.`);
+                } else {
+                    computerScore++;
+                    console.log(`You lose! ${computer} beats ${human}.`);
+                }
+            }
+
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+            playRound(getHumanChoice(), getComputerChoice());
+
+            if (humanScore > computerScore) {
+                console.log(`You won the game ${humanScore} to ${computerScore}!`);
+            } else if (computerScore > humanScore) {
+                console.log(`You lost the game ${humanScore} to ${computerScore}.`);
+            } else {
+                console.log(`The game is a tie at ${humanScore} to ${computerScore}.`);
+            }
+        }
+
+        playGame();
+    </script>
+</body>
+</html>
